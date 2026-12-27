@@ -12,14 +12,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
-      - name: Insert entry
-        run: python3 insert_entry.py
-      - name: Push branch
+          fetch-depth: 0
+      - name: Build a clean branch with only the README change
         run: |
+          set -e
+          cp insert_entry.py /tmp/insert_entry.py
+          git remote add upstream https://github.com/punkpeye/awesome-remote-mcp-servers.git
+          git fetch upstream main
+          git checkout -B add-agent-gig-radar upstream/main
+          python3 /tmp/insert_entry.py
           git config user.name "oraclepromea-AI"
           git config user.email "britishremixer@gmail.com"
-          git checkout -b add-agent-gig-radar
           git add README.md
-          git commit -m "Add Agent Gig Radar to Jobs & Careers" || echo "nothing to commit"
+          git commit -m "Add Agent Gig Radar to Jobs & Careers"
           git push --force origin add-agent-gig-radar
