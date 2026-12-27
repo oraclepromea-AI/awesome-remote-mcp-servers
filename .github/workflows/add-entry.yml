@@ -1,0 +1,25 @@
+name: add-entry
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Insert entry
+        run: python3 insert_entry.py
+      - name: Push branch
+        run: |
+          git config user.name "oraclepromea-AI"
+          git config user.email "britishremixer@gmail.com"
+          git checkout -b add-agent-gig-radar
+          git add README.md
+          git commit -m "Add Agent Gig Radar to Jobs & Careers" || echo "nothing to commit"
+          git push --force origin add-agent-gig-radar
